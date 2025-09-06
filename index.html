@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitNest - Build Your Best Self</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+    <div class="logo">
+        <img src="fitnest-logo.jpg" alt="FitNest Logo" class="logo-img">
+        <span>FitNest</span>
+    </div>
+    <div class="tagline">Build Your Best Self</div>
+</div>
+
+
+        <!-- Login/Register Form -->
+        <div id="authForm" class="card">
+            <h2 id="authTitle">Welcome to FitNest</h2>
+            <form id="loginRegisterForm">
+                <div id="nameGroup" class="form-group hidden">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn" id="authButton">Login</button>
+                <button type="button" class="btn btn-secondary" id="switchAuth">Don't have an account? Register</button>
+            </form>
+        </div>
+
+        <!-- User Input Form -->
+        <div id="userInputForm" class="card hidden">
+            <div class="step-indicator">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+                <div class="step" id="step4">4</div>
+                <div class="step" id="step5">5</div>
+            </div>
+
+            <!-- Step 1: Basic Info -->
+            <div id="stepContent1" class="step-content">
+                <h2>Step 1: Basic Information</h2>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" placeholder="Enter your age" min="16" max="80">
+                </div>
+                
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="gender" value="male" id="male">
+                            <label for="male">👨 Male</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="gender" value="female" id="female">
+                            <label for="female">👩 Female</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="gender" value="other" id="other">
+                            <label for="other">⚧️ Other</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weight-inputs">
+                    <div class="form-group">
+                        <label for="height">Height</label>
+                        <input type="number" id="height" placeholder="Height">
+                    </div>
+                    
+                    <div class="unit-toggle active" id="metricToggle">
+                        <div>Metric</div>
+                        <div style="font-size: 0.8rem;">cm/kg</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Current Weight</label>
+                        <input type="number" id="weight" placeholder="Weight">
+                    </div>
+                </div>
+                
+                <button type="button" class="btn" onclick="nextStep(2)">Next</button>
+            </div>
+
+            <!-- Step 2: Body Type -->
+            <div id="stepContent2" class="step-content hidden">
+                <h2>Step 2: Body Type</h2>
+                <div class="form-group">
+                    <label>Select your body type</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="bodyType" value="slim" id="slim">
+                            <label for="slim">🪶 Slim<br><small>Naturally lean, fast metabolism</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="bodyType" value="average" id="average">
+                            <label for="average">⚖️ Average<br><small>Balanced build, moderate metabolism</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="bodyType" value="muscular" id="muscular">
+                            <label for="muscular">💪 Muscular<br><small>Naturally strong, builds muscle easily</small></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary" onclick="nextStep(1)">Previous</button>
+                <button type="button" class="btn" onclick="nextStep(3)">Next</button>
+            </div>
+
+            <!-- Step 3: Fitness Goal -->
+            <div id="stepContent3" class="step-content hidden">
+                <h2>Step 3: Fitness Goal</h2>
+                <div class="form-group">
+                    <label>What's your primary fitness goal?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="lose_weight" id="loseWeight">
+                            <label for="loseWeight">📉 Lose Weight<br><small>Burn fat, get leaner</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="gain_muscle" id="gainMuscle">
+                            <label for="gainMuscle">🏗️ Gain Muscle<br><small>Build strength and size</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="get_shredded" id="getShredded">
+                            <label for="getShredded">🔥 Get Shredded<br><small>Low body fat, defined muscles</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="stay_fit" id="stayFit">
+                            <label for="stayFit">🎯 Stay Fit<br><small>Maintain health and energy</small></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary" onclick="nextStep(2)">Previous</button>
+                <button type="button" class="btn" onclick="nextStep(4)">Next</button>
+            </div>
+
+            <!-- Step 4: Diet Preference -->
+            <div id="stepContent4" class="step-content hidden">
+                <h2>Step 4: Diet Preference</h2>
+                <div class="form-group">
+                    <label>Choose your diet preference</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="diet" value="vegetarian" id="vegetarian">
+                            <label for="vegetarian">🥬 Vegetarian<br><small>Plant-based + dairy/eggs</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="diet" value="vegan" id="vegan">
+                            <label for="vegan">🌱 Vegan<br><small>Fully plant-based</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="diet" value="keto" id="keto">
+                            <label for="keto">🥑 Keto<br><small>Low carb, high fat</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="diet" value="mediterranean" id="mediterranean">
+                            <label for="mediterranean">🫒 Mediterranean<br><small>Healthy fats, whole foods</small></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="diet" value="none" id="noDiet">
+                            <label for="noDiet">🍽️ No Preference<br><small>Balanced, flexible eating</small></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary" onclick="nextStep(3)">Previous</button>
+                <button type="button" class="btn" onclick="nextStep(5)">Next</button>
+            </div>
+
+            <!-- Step 5: Target Weight -->
+            <div id="stepContent5" class="step-content hidden">
+                <h2>Step 5: Target Weight</h2>
+                <div class="form-group">
+                    <label for="targetWeight">Target Weight</label>
+                    <input type="number" id="targetWeight" placeholder="Enter your target weight">
+                </div>
+                
+                <button type="button" class="btn btn-secondary" onclick="nextStep(4)">Previous</button>
+                <button type="button" class="btn" onclick="generatePlan()">Generate My Plan! 🚀</button>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <div class="card">
+                <h1>Welcome to Your FitNest Dashboard! 🎉</h1>
+                <button type="button" class="btn btn-secondary" onclick="logout()" style="width: auto; float: right;">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Profile Card -->
+                <div class="dashboard-card">
+                    <h3>📊 Your Profile</h3>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <div class="value" id="dashAge">-</div>
+                            <div class="label">Age</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="value" id="dashBMI">-</div>
+                            <div class="label">BMI</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="value" id="dashCurrent">-</div>
+                            <div class="label">Current Weight</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="value" id="dashTarget">-</div>
+                            <div class="label">Target Weight</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <strong>Progress to Goal</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div id="progressText">Getting started...</div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <label for="updateWeight">Update Current Weight:</label>
+                        <input type="number" id="updateWeight" placeholder="New weight" style="margin: 10px 0;">
+                        <button class="btn" onclick="updateWeight()" style="width: auto;">Update</button>
+                    </div>
+                </div>
+
+                <!-- Workout Plan Card -->
+                <div class="dashboard-card">
+                    <h3>🏋️‍♂️ Your Workout Plan</h3>
+                    <div id="workoutPlan">
+                        <!-- Workout content will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Diet Plan Card -->
+                <div class="dashboard-card">
+                    <h3>🍽️ Your Nutrition Plan</h3>
+                    <div id="dietPlan">
+                        <!-- Diet content will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
