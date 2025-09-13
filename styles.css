@@ -8,7 +8,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #050505 0%, rgb(13, 79, 83) 100%);
     min-height: 100vh;
     color: #333;
 }
@@ -484,4 +484,5 @@ body {
     border: 1px solid #f5c6cb;
     margin: 10px 0;
     animation: fadeInUp 0.3s ease;
+
 }
